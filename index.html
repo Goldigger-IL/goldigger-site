@@ -33,7 +33,10 @@
   "operatingSystem":"Any","applicationCategory":"ShoppingApplication","inLanguage":"he-IL",
   "publisher":{"@id":"https://goldigger.co.il/#org"},
   "description":"שוק תכשיטי זהב בישראל. על כל פריט מוצג המחיר לגרם מול ממוצע השוק באותה קטגוריה וקראט.",
-  "featureList":["בדיקת מחיר לגרם מול ממוצע השוק","חנויות מאומתות","חיפוש לפי מרחק","התראה על פריט שחיפשתם"]}
+  "featureList":["בדיקת מחיר לגרם מול ממוצע השוק","חנויות מאומתות","חיפוש לפי מרחק","התראה על פריט שחיפשתם"]},
+ {"@type":"MobileApplication","@id":"https://goldigger.co.il/#android","name":"גולדיגר","operatingSystem":"Android",
+  "applicationCategory":"ShoppingApplication","inLanguage":"he-IL","publisher":{"@id":"https://goldigger.co.il/#org"},
+  "installUrl":"https://play.google.com/store/apps/details?id=com.goldigger.app","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}}
 ]}
 </script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -53,6 +56,7 @@
       <nav class="topnav" aria-label="ראשי"><a href="#judge">שוקי</a><a href="#story">האפליקציה</a><a href="gold-value/">מחשבון זהב</a><a href="#shops">לחנויות</a><a href="faq/">שאלות נפוצות</a></nav>
       <div class="nav__end">
         <a class="btn btn--gold" href="https://app.goldigger.co.il/">כניסה</a>
+        <a class="btn btn--play btn--play-nav" href="https://play.google.com/store/apps/details?id=com.goldigger.app&amp;referrer=utm_source%3Dgoldigger_site%26utm_medium%3Dnav" target="_blank" rel="noopener"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg><span class="play-txt">Google Play</span><span class="visually-hidden">, הורדת האפליקציה לאנדרואיד (נפתח בלשונית חדשה)</span></a>
         <div class="bloom" data-bloom>
           <button class="bloom__trigger js-only" type="button" aria-expanded="false" aria-controls="bloom-panel"><span class="bars" aria-hidden="true"><i></i><i></i></span>תפריט</button>
           <div class="bloom__panel" id="bloom-panel" role="dialog" aria-modal="true" aria-label="תפריט" hidden>
@@ -65,6 +69,7 @@
               <li><a href="#offer"><b>חינם לקונים</b><span>תמיד</span></a></li>
               <li><a href="#shops"><b>לחנויות</b><span>איך מצטרפים</span></a></li>
               <li><a href="https://app.goldigger.co.il/"><b>כניסה</b><span>לחשבון שלכם</span></a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.goldigger.app&amp;referrer=utm_source%3Dgoldigger_site%26utm_medium%3Dmenu" target="_blank" rel="noopener"><b>הורדה מ-Google Play</b><span>לאנדרואיד</span></a></li>
               <li><a href="faq/"><b>שאלות נפוצות</b><span>ויצירת קשר</span></a></li>
             </ul>
           </div>
@@ -77,11 +82,12 @@
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
   <div class="wrap">
-    <p class="tag rv"><b aria-hidden="true"></b>עכשיו בדפדפן, בהמשך גם לאייפון ולאנדרואיד</p>
+    <p class="tag rv"><b aria-hidden="true"></b>זמין בגרסת ווב ולאנדרואיד. בהמשך גם לאייפון</p>
     <h1 id="h1" class="rv" style="--d:80ms">קונים זהב <span>בטוח.</span></h1>
     <p class="lead rv" style="--d:160ms">בגולדיגר אנחנו בודקים כל תכשיט לפי המחיר האמיתי לגרם בשוק, ומציגים לכם את כל הידע לפני הקנייה. כמו שצריך להיות.</p>
     <div class="actions rv" style="--d:240ms">
-      <a class="btn btn--gold" href="https://app.goldigger.co.il/">לגולדיגר בדפדפן — בלי להתקין</a>
+      <a class="btn btn--gold" href="https://app.goldigger.co.il/">לגרסת הדפדפן</a>
+      <a class="btn btn--play" href="https://play.google.com/store/apps/details?id=com.goldigger.app&amp;referrer=utm_source%3Dgoldigger_site%26utm_medium%3Dhero" target="_blank" rel="noopener"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>הורדה מ-Google Play<span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a>
       <a class="btn btn--ghost" href="#judge">כך קורה הקסם</a>
     </div>
     <div class="who js-only" role="group" aria-label="מה מעניין אתכם?">
@@ -284,7 +290,7 @@
   <div class="wrap">
     <h2 class="rv" id="offer-h">לקונים זה <span>חינם.</span> תמיד.</h2>
     <p class="rv offer__lead" style="--d:100ms">בלי מנוי, בלי דמי כניסה ובלי כרטיס אשראי. מחפשים, משווים עם שוקי ומדברים עם המוכר, בלי לשלם כלום.</p>
-    <div class="actions"><a class="btn btn--gold rv" style="--d:240ms" href="https://app.goldigger.co.il/">לגולדיגר בדפדפן — בלי להתקין</a></div>
+    <div class="actions"><a class="btn btn--gold rv" style="--d:240ms" href="https://app.goldigger.co.il/">לגרסת הדפדפן</a><a class="btn btn--play rv" style="--d:300ms" href="https://play.google.com/store/apps/details?id=com.goldigger.app&amp;referrer=utm_source%3Dgoldigger_site%26utm_medium%3Doffer" target="_blank" rel="noopener"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>הורדה מ-Google Play<span class="visually-hidden"> (נפתח בלשונית חדשה)</span></a></div>
     <p class="fine rv"><a href="terms/">התנאים המלאים</a></p>
   </div>
 </section>

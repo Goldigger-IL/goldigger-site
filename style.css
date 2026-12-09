@@ -40,7 +40,14 @@ a { color: inherit; }
 .btn--ghost { background: var(--ink-a06); color: var(--ink); }
 .btn--ghost:hover { background: var(--ink-a10); }
 .btn--ink { background: var(--ink); color: var(--bg); }
-@media (hover: none) { .btn--gold:hover { background: var(--gold); } .btn--ghost:hover { background: var(--ink-a06); } }
+/* הורדה מ-Google Play (9.12.2026): כפתור כהה עם משולש זהב — בולט על הרקע הבהיר, באותה פלטה של האתר (דיו + זהב). ברקע הכהה של "חינם לקונים" — הפוך: נייר עם משולש זהב */
+.btn--play { background: var(--ink); color: var(--bg); box-shadow: 0 10px 28px -10px var(--ink-a50), inset 0 0 0 1.5px var(--gold-a28); }
+.btn--play:hover { background: var(--ink-2); box-shadow: 0 12px 30px -10px var(--gold-shadow-a55), inset 0 0 0 1.5px var(--gold); }
+.play-ic { width: 20px; height: 20px; flex: none; fill: var(--gold); }
+.offer .btn--play { background: var(--bg); color: var(--ink); box-shadow: 0 10px 30px -10px var(--gold-shadow-a55); }
+.offer .btn--play:hover { background: var(--white-a90); }
+.offer .btn--play .play-ic { fill: var(--gold-deep); }
+@media (hover: none) { .btn--gold:hover { background: var(--gold); } .btn--play:hover { background: var(--ink); } .btn--ghost:hover { background: var(--ink-a06); } }
 
 /* nav */
 .nav { position: fixed; inset-inline: 0; top: 0; z-index: 50; padding-top: 14px; transition: transform 300ms var(--ease); }
@@ -286,6 +293,8 @@ a { color: inherit; }
   .nav__end .btn { padding: 0 14px; font-size: 16px; }
 }
 @media (max-width: 520px) {
+  .btn--play-nav { padding: 0; width: 44px; }
+  .btn--play-nav .play-txt { display: none; }
   body { font-size: 19px; }
   .hero { padding-top: 116px; }
   .stage { margin-top: 40px; }
@@ -402,3 +411,5 @@ html:not(.js) .story__pin .phone__screen img.on, html:not(.js) .story__pin .lapt
   .steps__btn:disabled { opacity: 0.4; cursor: default; }
   .steps__count { font-weight: 700; color: var(--ink-2); }
 }
+/* מסך צר מאוד (עד 359px): הכפתור לגוגל פליי בפס העליון לא נכנס — הוא נשאר בתפריט, בראש הדף ובאזור "חינם לקונים" */
+@media (max-width: 359px) { .btn--play-nav { display: none; } }
