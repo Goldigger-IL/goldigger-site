@@ -156,7 +156,7 @@
     narrow.addEventListener('change', mode); mode(); label();
   });
 
-  // (הספירה לאחור למבצע הוסרה 2.11.2026: לקונים זה חינם, תמיד)
+  // (הספירה לאחור למבצע הוסרה 2.11.2026)
 
   // ---- התפריט: הכפתור נפתח לפאנל, והפריטים נכנסים מהמרכז החוצה
   const bloom = $('[data-bloom]'), trig = $('.bloom__trigger', bloom), panel = $('.bloom__panel', bloom), closeBtn = $('.bloom__close', bloom);
