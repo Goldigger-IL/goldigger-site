@@ -9,7 +9,7 @@
 
   var API = 'https://fmfrhmfulnianzjhdkey.supabase.co/rest/v1/gold_ticks?select=at,gram24_ils&order=at.desc&limit=1';
   var KEY = 'sb_publishable_Gn6Euzy5rG6opj1CQOuwrw_Z3P_3VFp'; // המפתח הציבורי, כמו באפליקציה. מה שמגן על הנתונים הוא RLS בשרת.
-  // גיבוי כשאין חיבור לשרת: המחיר שכתוב בטבלה ב-HTML (data-gram24, data-at). functions/gold-value/index.js מעדכן אותו בכל טעינה.
+  // גיבוי כשאין חיבור לשרת: המחיר שכתוב בטבלה ב-HTML (data-gram24, data-at). functions/_lib/gold.js מעדכן אותו בכל טעינה.
   var FALLBACK = { gram24: 402.46, at: '2026-11-17T19:00:05Z' };
   var tb0 = document.getElementById('t-body'), g0 = tb0 ? Number(tb0.getAttribute('data-gram24')) : NaN, at0 = tb0 ? tb0.getAttribute('data-at') : '';
   if (g0 > 50 && g0 < 5000 && at0 && !isNaN(Date.parse(at0))) FALLBACK = { gram24: g0, at: at0 };
@@ -194,6 +194,11 @@
     Array.prototype.forEach.call(tBody.rows, function (row) {
       var f = FINE[row.getAttribute('data-fine')];
       if (f) row.cells[row.cells.length - 1].textContent = money(price.gram24 * f);
+    });
+    // הטבלה לפי משקל: data-gold = כמה גרם זהב טהור
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gold]'), function (el) {
+      var grams = Number(el.getAttribute('data-gold'));
+      if (grams > 0) el.textContent = money(price.gram24 * grams);
     });
     tCap.textContent = 'שווי הזהב בגרם אחד של תכשיט, לפי מחיר הזהב מ-' + whenText(price.at) + '. בלי עבודה, עיצוב ומע״מ.';
   }
